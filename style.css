@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap");
+
+/* 1. Màu sắc: đổi ở đây */
+:root {
+  --nen: #f7f7fb;
+  --chu: #22223a;
+  --dau-trang: #2d2752;
+  --nhan: #f2c14e;
+  --vien: #d5d6e4;
+  --nen-the: #0b1d4d;
+  --vien-the: #2f6bff;
+}
+
+/* 2. Khung chung */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nen); color: var(--chu); font-family: "Be Vietnam Pro", sans-serif; line-height: 1.7; }
+header { padding: 16px 24px; background: var(--dau-trang); border-bottom: 6px dashed var(--nhan); }
+.logo { color: white; text-decoration: none; font-weight: 700; font-size: 1.3rem; }
+main { padding: 24px 32px; }
+h1 { font-size: 2.4rem; margin: 8px 0 16px; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--vien); }
+
+/* 3. Lưới: 3 thẻ một hàng */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px 24px; margin-top: 60px; }
+
+/* 4. Thẻ nhân vật: chữ 3 phần, ảnh 2 phần */
+.the { position: relative; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: minmax(0, 1fr); aspect-ratio: 10 / 7; background: var(--nen-the); color: white; border: 1px solid var(--vien-the); border-radius: 16px; }
+.trai { position: absolute; top: -55px; left: 30%; width: 110px; height: 110px; object-fit: contain; transform: translateX(-50%); }
+.chu { display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 56px 20px 16px; }
+.chu h2 { margin: 0; font-size: 1.2rem; }
+.chu p { margin: 4px 0 12px; }
+.the .chu { font-size: 0.9rem; line-height: 1.5; }
+.the h2 { font-size: 1.5rem; }
+.thong-so { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: 0.8rem; font-weight: 700; }
+.nguoi { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center top; border-radius: 0 15px 15px 0; }
+
+/* 5. Màn hình vừa: 2 thẻ, màn hình nhỏ: 1 thẻ */
+@media (max-width: 1300px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Điện thoại: ảnh xuống dưới chữ */
+@media (max-width: 500px) {
+  main { padding: 16px; }
+  .the { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; aspect-ratio: auto; }
+  .trai { left: 50%; }
+  .nguoi { height: auto; aspect-ratio: 4 / 5; border-radius: 0 0 15px 15px; }
+}
+
+/* Tên trái luôn cách mép trên một khoảng cố định */
+.the .chu { justify-content: flex-start; padding-top: 70px; }
+
+/* Hàng thông số luôn nằm ở đáy thẻ */
+.the .thong-so { margin-top: auto; }
+
+/* Bộ lọc */
+.loc { position: relative; width: max-content; }
+.loc summary { cursor: pointer; padding: 6px 20px; background: var(--dau-trang); color: white; border-radius: 8px; }
+.bang-loc { position: absolute; z-index: 5; display: flex; flex-direction: column; gap: 4px; width: 220px; margin-top: 6px; padding: 12px 16px; background: white; border: 1px solid var(--vien); border-radius: 8px; }
+.the[hidden] { display: none; }
